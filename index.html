@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio - Data & IA | Belassel Meryem</title>
+  <meta name="description"
+    content="Portfolio de Meryem Belassel, diplômée d'un Master Informatique, spécialisation Data et Intelligence Artificielle.">
+  <!-- Google Fonts: Oufit & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Outfit:wght@400;600;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+
+<body>
+  <!-- Background Canvas for Tree -->
+  <canvas id="bg-canvas"></canvas>
+  <!-- Foreground Canvas for Butterfly -->
+  <canvas id="fg-canvas"></canvas>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="logo">Belassel Meryem.</div>
+    <ul class="nav-links">
+      <li><a href="#about">À propos</a></li>
+      <li><a href="#savoir-etre">Savoir-être</a></li>
+      <li><a href="#projects">Projets</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div style="display: flex; gap: 10px;">
+      <a href="https://www.linkedin.com/in/meryem-belassel-33143b207" target="_blank" class="github-btn">LinkedIn</a>
+      <a href="https://github.com/Mermerbel/" target="_blank" class="github-btn" id="header-github">GitHub</a>
+    </div>
+  </nav>
+
+  <section class="hero" id="hero">
+    <div class="hero-content">
+      <h1 class="hero-title">Ingénierie <span>Data</span> & <span>IA</span></h1>
+      <p class="hero-subtitle">Diplômée d'un Master Informatique (BDIA). Je transforme des données brutes en solutions
+        concrètes, de la conception de pipelines Big Data jusqu'à l'implémentation de modèles d'Intelligence
+        Artificielle.</p>
+      <div class="hero-actions">
+        <a href="#projects" class="btn btn-primary">Voir mes projets</a>
+        <a href="#contact" class="btn btn-outline">Me contacter</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="about section" id="about">
+    <div class="container glass-panel">
+      <h2 class="section-title">À Propos</h2>
+      <div class="about-grid">
+        <div class="about-text">
+          <p>Spécialisée en Bases de Données et Intelligence Artificielle, mon profil se distingue par une forte double
+            compétence : l'ingénierie de la donnée et la modélisation algorithmique.</p>
+          <p>Mon parcours me permet d'intervenir sur toute la chaîne de valeur. J'aime autant construire des
+            architectures distribuées et temps réel (ETL, streaming) que développer des modèles prédictifs ou des
+            assistants en IA Générative (NLP).</p>
+        </div>
+        <div class="skills-grid">
+          <span class="skill-tag">Python & Scala</span>
+          <span class="skill-tag">SQL, PostGIS, TimeScaleDB</span>
+          <span class="skill-tag">Apache Spark & Kafka</span>
+          <span class="skill-tag">Machine Learning</span>
+          <span class="skill-tag">LangChain & LLMs</span>
+          <span class="skill-tag">Docker & Git</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Savoir-être Section -->
+  <section class="personality section" id="savoir-etre">
+    <div class="container glass-panel personality-panel">
+      <div class="personality-intro">
+        <span class="eyebrow">Savoir-être</span>
+        <h2 class="section-title">Ma façon de travailler</h2>
+        <p>Les outils évoluent vite, la manière d'aborder un problème reste. Voici ce que j'apporte à une équipe,
+          au-delà de la technique.</p>
+      </div>
+      <ol class="traits-list">
+        <li class="trait">
+          <span class="trait-number">01</span>
+          <div>
+            <span class="trait-keyword">Curiosité</span>
+            <h3 class="trait-title">Comprendre avant de construire</h3>
+            <p>Face à un nouvel outil ou à un jeu de données inconnu, je commence par en saisir la logique. C'est ce
+              qui me permet de concevoir des solutions solides plutôt que rapides.</p>
+          </div>
+        </li>
+        <li class="trait">
+          <span class="trait-number">02</span>
+          <div>
+            <span class="trait-keyword">Esprit d'équipe</span>
+            <h3 class="trait-title">Avancer ensemble</h3>
+            <p>Un bon projet data se construit à plusieurs : j'écoute les besoins métier, je partage mes avancées et
+              je sollicite volontiers un regard extérieur.</p>
+          </div>
+        </li>
+        <li class="trait">
+          <span class="trait-number">03</span>
+          <div>
+            <span class="trait-keyword">Passion</span>
+            <h3 class="trait-title">Aller au-delà du cadre</h3>
+            <p>Mes projets personnels sont mon terrain d'exploration : j'y teste de nouvelles approches et je continue
+              de progresser, bien au-delà de ce qui m'est demandé.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section class="projects section" id="projects">
+    <h2 class="section-title text-center">Mes Projets</h2>
+    <div class="container projects-grid">
+
+      <!-- Projet PFE : Plateforme de suivi CRC -->
+      <article class="project-card glass-panel">
+        <div class="project-content">
+          <h3 class="project-title">Plateforme de Suivi CRC (PFE)</h3>
+          <p class="project-desc">Développement de l'espace Agent d'une plateforme de suivi des dossiers de victimes
+            d'accidents : tableau de bord par étape, fiche dossier avec diagnostic des blocages et actions de relance,
+            mis à jour en temps réel.</p>
+          <div class="project-tech">
+            <span>Spring Boot</span>
+            <span>React</span>
+            <span>PostgreSQL</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/Mermerbel/crc-monitoring-platform" class="btn btn-outline" target="_blank">Voir
+              sur GitHub</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Projet en cours : rétention en assurance santé -->
+      <article class="project-card glass-panel">
+        <div class="project-content">
+          <span class="project-status">En cours</span>
+          <h3 class="project-title">Rétention en assurance santé</h3>
+          <p class="project-desc">Projet en cours sur un portefeuille réel et anonymisé d'un assureur santé espagnol
+            (228 711 lignes, 2017-2019, publié dans <i>Scientific Data</i>) : normalisation du fichier en base
+            PostgreSQL, indicateurs actuariels en SQL (S/P, rétention), prédiction des résiliations de l'année
+            suivante et priorisation des assurés selon la marge à protéger.</p>
+          <div class="project-tech">
+            <span>PostgreSQL</span>
+            <span>SQL</span>
+            <span>Python</span>
+            <span>LightGBM</span>
+            <span>SHAP</span>
+            <span>Power BI</span>
+          </div>
+          <div class="project-links">
+            <!-- À ajouter une fois le dépôt publié :
+            <a href="https://github.com/Mermerbel/health-insurance-retention" class="btn btn-outline" target="_blank">Voir sur GitHub</a>
+            -->
+            <a href="https://doi.org/10.1038/s41597-025-06372-z" class="btn btn-outline" target="_blank"
+              rel="noopener">Source des données</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Project Card 1 -->
+      <article class="project-card glass-panel">
+        <div class="project-content">
+          <h3 class="project-title">AI Text-to-SQL Agent</h3>
+          <p class="project-desc">Un agent d'IA professionnel conçu pour générer des requêtes SQL complexes à partir de
+            textes en langage naturel. Intègre Google Gemini, LangChain, et une interface Streamlit pour l'analyse
+            E-commerce dynamique.</p>
+          <div class="project-tech">
+            <span>LangChain</span>
+            <span>Gemini Pro</span>
+            <span>Streamlit</span>
+            <span>SQL</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/Mermerbel/text2sql-ecommerce-agent" class="btn btn-outline" target="_blank">Voir
+              sur GitHub</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Projet ETL -->
+      <article class="project-card glass-panel">
+        <div class="project-content">
+          <h3 class="project-title">Pipeline ETL Yelp</h3>
+          <p class="project-desc">Conception et implémentation d'un pipeline ETL robuste pour le traitement des données Yelp, développé en Scala.</p>
+          <div class="project-tech">
+            <span>Scala</span>
+            <span>ETL</span>
+            <span>Data Engineering</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/Mermerbel/etl_yelp" class="btn btn-outline" target="_blank">Voir sur GitHub</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Projet Stream Processing -->
+      <article class="project-card glass-panel">
+        <div class="project-content">
+          <h3 class="project-title">Stream Processing Temps Réel</h3>
+          <p class="project-desc">Pipeline de traitement de données en temps réel démontrant l'ingestion, la transformation à la volée et l'analyse d'un flux avec Apache Kafka.</p>
+          <div class="project-tech">
+            <span>Apache Kafka</span>
+            <span>Python</span>
+            <span>Streaming</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/Mermerbel/Stream_processing" class="btn btn-outline" target="_blank">Voir sur GitHub</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Projet Six Qui Prend -->
+      <article class="project-card glass-panel">
+        <div class="project-content">
+          <h3 class="project-title">Jeu "Six qui prend"</h3>
+          <p class="project-desc">Réalisation fonctionnelle complète en C et scripts Shell/AWK du célèbre jeu de cartes,
+            mettant en œuvre des règles complexes de gestion de jeu de société.</p>
+          <div class="project-tech">
+            <span>C</span>
+            <span>Shell Scripts</span>
+            <span>AWK</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/Mermerbel/Six-qui-prend" class="btn btn-outline" target="_blank">Voir sur
+              GitHub</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="contact section" id="contact">
+    <div class="container glass-panel text-center" id="contact-panel">
+      <h2 class="section-title">Travaillons ensemble</h2>
+      <p>Jeune diplômée, je suis à la recherche d'un CDI dans le domaine de la Data ou de l'Intelligence Artificielle.
+        N'hésitez pas à jeter un œil à mon profil GitHub ou à mon LinkedIn !</p> </br>
+      <div class="contact-actions">
+        <a href="mailto:belasselmeryem@gmail.com" class="btn btn-primary">M'envoyer un e-mail</a>
+        <a href="https://www.linkedin.com/in/meryem-belassel-33143b207" target="_blank" class="btn btn-outline">Mon
+          LinkedIn</a>
+        <a href="https://github.com/Mermerbel" target="_blank" class="btn btn-outline" id="footer-github">Mon GitHub</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 Mon Portfolio. Réalisé avec passion.</p>
+  </footer>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+
+</html>
