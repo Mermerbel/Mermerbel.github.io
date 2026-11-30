@@ -275,6 +275,7 @@ h1, h2, h3, h4, h5, h6 {
 
 .hero-actions {
   display: flex;
+  flex-wrap: wrap;
   gap: 1rem;
   justify-content: center;
 }
@@ -443,6 +444,221 @@ h1, h2, h3, h4, h5, h6 {
   border-radius: 4px;
 }
 
+
+/* =========================================
+   Hero : « En ce moment » & menu CV
+========================================= */
+.now-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  max-width: 640px;
+  margin: 0 auto 2rem;
+  padding: 0.5rem 1.1rem;
+  border-radius: 50px;
+  background: var(--glass-bg);
+  border: 1px solid var(--lilac-light);
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  text-align: left;
+}
+
+.now-line strong {
+  color: var(--text-primary);
+}
+
+.now-dot {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--lilac-neon);
+  box-shadow: 0 0 0 0 rgba(160, 68, 255, 0.6);
+  animation: now-pulse 2.4s ease-out infinite;
+}
+
+@keyframes now-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(160, 68, 255, 0.55); }
+  70% { box-shadow: 0 0 0 10px rgba(160, 68, 255, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(160, 68, 255, 0); }
+}
+
+.cv-menu {
+  position: relative;
+  display: inline-block;
+}
+
+.cv-menu summary {
+  list-style: none;
+}
+
+.cv-menu summary::-webkit-details-marker {
+  display: none;
+}
+
+.cv-menu summary::after {
+  content: " ▾";
+}
+
+.cv-menu-list {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  min-width: 230px;
+  display: flex;
+  flex-direction: column;
+  padding: 0.5rem;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.97);
+  border: 1px solid var(--lilac-light);
+  box-shadow: 0 12px 32px rgba(147, 112, 219, 0.25);
+  z-index: 20;
+}
+
+.cv-menu-list a {
+  padding: 0.6rem 1rem;
+  border-radius: 10px;
+  color: var(--text-primary);
+  text-decoration: none;
+  font-weight: 600;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.cv-menu-list a:hover {
+  background: var(--lilac-light);
+  color: var(--lilac-neon);
+}
+
+/* =========================================
+   Parcours (frise)
+========================================= */
+.timeline {
+  list-style: none;
+  max-width: 860px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 150px;
+  top: 0.5rem;
+  bottom: 0.5rem;
+  width: 2px;
+  background: linear-gradient(var(--lilac-neon), var(--lilac-light));
+}
+
+.timeline-item {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  gap: 2.5rem;
+  position: relative;
+  margin-bottom: 2rem;
+}
+
+.timeline-item:last-child {
+  margin-bottom: 0;
+}
+
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  left: 145px;
+  top: 1.6rem;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #fff;
+  border: 3px solid var(--lilac-neon);
+  box-shadow: 0 0 10px rgba(160, 68, 255, 0.5);
+}
+
+.timeline-date {
+  padding-top: 1.35rem;
+  padding-right: 1rem;
+  text-align: right;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  color: var(--lilac-core);
+}
+
+.timeline-card {
+  padding: 1.5rem 2rem;
+}
+
+.timeline-kind {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--lilac-neon);
+}
+
+.timeline-card h3 {
+  font-size: 1.25rem;
+  margin: 0.2rem 0;
+}
+
+.timeline-place {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+}
+
+.timeline-card p:not(.timeline-place) {
+  margin-top: 0.6rem;
+  color: var(--text-secondary);
+}
+
+
+/* Chiffres clés & rôle dans les cartes projet */
+.project-role {
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+  margin: -0.5rem 0 1rem;
+}
+
+.project-role strong {
+  color: var(--text-primary);
+}
+
+.project-metrics {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin: 0 0 1.25rem;
+  padding: 0.8rem 1rem;
+  border-radius: 14px;
+  background: rgba(230, 230, 250, 0.45);
+  border: 1px solid var(--lilac-light);
+}
+
+.project-metrics li {
+  display: grid;
+  grid-template-columns: 7.6rem 1fr;
+  align-items: baseline;
+  gap: 0.6rem;
+}
+
+.project-metrics strong {
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  white-space: nowrap;
+  background: linear-gradient(135deg, var(--lilac-core), var(--lilac-neon));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.project-metrics span {
+  font-size: 0.82rem;
+  line-height: 1.35;
+  color: var(--text-secondary);
+}
+
 /* =========================================
    Footer
 ========================================= */
@@ -468,5 +684,24 @@ footer {
   }
   .nav-links {
     display: none; /* simple mobile nav override */
+  }
+  .now-line {
+    border-radius: 16px;
+  }
+  .timeline::before {
+    left: 6px;
+  }
+  .timeline-item {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+    padding-left: 2rem;
+  }
+  .timeline-item::before {
+    left: 1px;
+    top: 0.35rem;
+  }
+  .timeline-date {
+    padding: 0;
+    text-align: left;
   }
 }

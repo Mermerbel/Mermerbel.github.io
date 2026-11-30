@@ -7,6 +7,18 @@
   <title>Portfolio - Data & IA | Belassel Meryem</title>
   <meta name="description"
     content="Portfolio de Meryem Belassel, diplômée d'un Master Informatique, spécialisation Data et Intelligence Artificielle.">
+  <link rel="icon" type="image/svg+xml" href="/mb-icon.svg" />
+  <!-- Aperçu lors du partage du lien (LinkedIn, messageries…) -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://mermerbel.github.io/">
+  <meta property="og:title" content="Meryem Belassel | Data & IA">
+  <meta property="og:description"
+    content="Diplômée d'un Master Informatique (BDIA) : data engineering, analyse de données et machine learning. Découvrez mes projets.">
+  <meta property="og:image" content="https://mermerbel.github.io/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="fr_FR">
+  <meta name="twitter:card" content="summary_large_image">
   <!-- Google Fonts: Oufit & Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -27,6 +39,7 @@
     <div class="logo">Belassel Meryem.</div>
     <ul class="nav-links">
       <li><a href="#about">À propos</a></li>
+      <li><a href="#parcours">Parcours</a></li>
       <li><a href="#savoir-etre">Savoir-être</a></li>
       <li><a href="#projects">Projets</a></li>
       <li><a href="#contact">Contact</a></li>
@@ -43,8 +56,18 @@
       <p class="hero-subtitle">Diplômée d'un Master Informatique (BDIA). Je transforme des données brutes en solutions
         concrètes, de la conception de pipelines Big Data jusqu'à l'implémentation de modèles d'Intelligence
         Artificielle.</p>
+      <p class="now-line"><span class="now-dot" aria-hidden="true"></span><span><strong>En ce moment :</strong> je
+          termine un modèle de rétention client en assurance santé (SQL, LightGBM, Power BI).</span></p>
       <div class="hero-actions">
         <a href="#projects" class="btn btn-primary">Voir mes projets</a>
+        <details class="cv-menu">
+          <summary class="btn btn-outline">Télécharger mon CV</summary>
+          <div class="cv-menu-list">
+            <a href="/cv/CV_Meryem_Belassel_Data_Analyst.pdf" download>Data Analyst</a>
+            <a href="/cv/CV_Meryem_Belassel_Data_Engineer.pdf" download>Data Engineer</a>
+            <a href="/cv/CV_Meryem_Belassel_ML_Engineer.pdf" download>Machine Learning Engineer</a>
+          </div>
+        </details>
         <a href="#contact" class="btn btn-outline">Me contacter</a>
       </div>
     </div>
@@ -55,6 +78,8 @@
       <h2 class="section-title">À Propos</h2>
       <div class="about-grid">
         <div class="about-text">
+          <p>Je suis venue à la data parce qu'elle réunit deux choses que j'aime : comprendre ce que racontent les
+            chiffres, et construire les outils qui permettent à d'autres de le voir.</p>
           <p>Spécialisée en Bases de Données et Intelligence Artificielle, mon profil se distingue par une forte double
             compétence : l'ingénierie de la donnée et la modélisation algorithmique.</p>
           <p>Mon parcours me permet d'intervenir sur toute la chaîne de valeur. J'aime autant construire des
@@ -62,7 +87,7 @@
             assistants en IA Générative (NLP).</p>
         </div>
         <div class="skills-grid">
-          <span class="skill-tag">Python & Scala</span>
+          <span class="skill-tag">Python & Java</span>
           <span class="skill-tag">SQL, PostGIS, TimeScaleDB</span>
           <span class="skill-tag">Apache Spark & Kafka</span>
           <span class="skill-tag">Machine Learning</span>
@@ -70,6 +95,41 @@
           <span class="skill-tag">Docker & Git</span>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- Parcours Section -->
+  <section class="timeline-section section" id="parcours">
+    <div class="container">
+      <h2 class="section-title text-center">Parcours</h2>
+      <ol class="timeline">
+        <li class="timeline-item">
+          <span class="timeline-date">Mai – Août 2026</span>
+          <div class="timeline-card glass-panel">
+            <span class="timeline-kind">Expérience</span>
+            <h3>Stage de fin d'études · Wafa Assurance</h3>
+            <p class="timeline-place">Digital &amp; Data Factory · Casablanca, Maroc</p>
+            <p>Développement de l'espace Agent d'une plateforme de suivi des dossiers de victimes d'accidents, au sein
+              d'une équipe Scrum (Spring Boot, React, PostgreSQL).</p>
+          </div>
+        </li>
+        <li class="timeline-item">
+          <span class="timeline-date">2024 – 2026</span>
+          <div class="timeline-card glass-panel">
+            <span class="timeline-kind">Formation</span>
+            <h3>Master Informatique · Bases de Données &amp; IA</h3>
+            <p class="timeline-place">Université Bourgogne Europe · Dijon</p>
+          </div>
+        </li>
+        <li class="timeline-item">
+          <span class="timeline-date">2021 – 2024</span>
+          <div class="timeline-card glass-panel">
+            <span class="timeline-kind">Formation</span>
+            <h3>Licence Informatique</h3>
+            <p class="timeline-place">Université Bourgogne Europe · Dijon</p>
+          </div>
+        </li>
+      </ol>
     </div>
   </section>
 
@@ -169,12 +229,12 @@
       <article class="project-card glass-panel">
         <div class="project-content">
           <h3 class="project-title">AI Text-to-SQL Agent</h3>
-          <p class="project-desc">Un agent d'IA professionnel conçu pour générer des requêtes SQL complexes à partir de
-            textes en langage naturel. Intègre Google Gemini, LangChain, et une interface Streamlit pour l'analyse
-            E-commerce dynamique.</p>
+          <p class="project-desc">Assistant qui répond en français à des questions métier sur une base e-commerce (4 tables,
+            500 clients, 1 500 commandes) : il écrit la requête SQL (jointures, agrégations), l'exécute et se corrige
+            seul si le moteur SQL renvoie une erreur.</p>
           <div class="project-tech">
             <span>LangChain</span>
-            <span>Gemini Pro</span>
+            <span>Gemini 2.5 Flash</span>
             <span>Streamlit</span>
             <span>SQL</span>
           </div>
@@ -189,11 +249,22 @@
       <article class="project-card glass-panel">
         <div class="project-content">
           <h3 class="project-title">Pipeline ETL Yelp</h3>
-          <p class="project-desc">Conception et implémentation d'un pipeline ETL robuste pour le traitement des données Yelp, développé en Scala.</p>
+          <p class="project-desc">Projet en binôme : un entrepôt de données pour aider un investisseur à choisir où et quel
+            restaurant ouvrir. Pipeline Spark/Scala qui intègre plusieurs Go de JSON et de PostgreSQL dans un data mart
+            Oracle en étoile, puis analyses SQL avancées (ROLLUP, LAG) restituées dans Metabase.</p>
+          <p class="project-role"><strong>Résultat :</strong> une recommandation chiffrée pour l'investisseur, à savoir
+            s'implanter à Phoenix ou à Charlotte, en gamme de prix standard, avec parking et vente à emporter mais sans
+            livraison.</p>
+          <ul class="project-metrics">
+            <li><strong>35 min</strong><span>pour l'ETL complet</span></li>
+            <li><strong>50</strong><span>lectures JDBC en parallèle</span></li>
+            <li><strong>−98 %</strong><span>de coût sur les requêtes clés (vues matérialisées, index bitmap)</span></li>
+          </ul>
           <div class="project-tech">
+            <span>Apache Spark</span>
             <span>Scala</span>
-            <span>ETL</span>
-            <span>Data Engineering</span>
+            <span>Oracle</span>
+            <span>Metabase</span>
           </div>
           <div class="project-links">
             <a href="https://github.com/Mermerbel/etl_yelp" class="btn btn-outline" target="_blank">Voir sur GitHub</a>
@@ -205,11 +276,22 @@
       <article class="project-card glass-panel">
         <div class="project-content">
           <h3 class="project-title">Stream Processing Temps Réel</h3>
-          <p class="project-desc">Pipeline de traitement de données en temps réel démontrant l'ingestion, la transformation à la volée et l'analyse d'un flux avec Apache Kafka.</p>
+          <p class="project-desc">Projet en équipe de 6 : plateforme de surveillance de la qualité de l'air en temps réel à
+            partir d'environ 2 500 stations AirNow, avec alertes, cartes et prévisions. Kafka Streams, TimescaleDB,
+            HDFS et Spark ML, orchestrés par Docker Compose.</p>
+          <p class="project-role"><strong>Mon rôle :</strong> backend Spring Boot (entités, API REST), front-end
+            (routage, cartographie), traitements Kafka et tests.</p>
+          <ul class="project-metrics">
+            <li><strong>1 000 msg/s</strong><span>traités de façon stable, ~12× le pire cas réel</span></li>
+            <li><strong>74 000 msg/s</strong><span>en débit brut Kafka (3 partitions)</span></li>
+            <li><strong>1,46 µg/m³</strong><span>d'erreur moyenne sur la prévision PM2.5 à 1 h</span></li>
+          </ul>
           <div class="project-tech">
             <span>Apache Kafka</span>
-            <span>Python</span>
-            <span>Streaming</span>
+            <span>TimescaleDB</span>
+            <span>Spark</span>
+            <span>Spring Boot</span>
+            <span>Docker</span>
           </div>
           <div class="project-links">
             <a href="https://github.com/Mermerbel/Stream_processing" class="btn btn-outline" target="_blank">Voir sur GitHub</a>
