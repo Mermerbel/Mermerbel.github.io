@@ -53,13 +53,14 @@
   <section class="hero" id="hero">
     <div class="hero-content">
       <h1 class="hero-title">Ingénierie <span>Data</span> & <span>IA</span></h1>
-      <p class="hero-subtitle">Diplômée d'un Master Informatique (BDIA). Je transforme des données brutes en solutions
-        concrètes, de la conception de pipelines Big Data jusqu'à l'implémentation de modèles d'Intelligence
-        Artificielle.</p>
+      <p class="hero-subtitle">Diplômée d'un Master Informatique en bases de données et IA. Je conçois des pipelines de
+        données et des modèles de machine learning.</p>
       <p class="now-line"><span class="now-dot" aria-hidden="true"></span><span><strong>En ce moment :</strong> je
           termine un modèle de rétention client en assurance santé (SQL, LightGBM, Power BI).</span></p>
       <div class="hero-actions">
         <a href="#projects" class="btn btn-primary">Voir mes projets</a>
+        <a href="/cv/CV_Meryem_Belassel_Data_Engineer.pdf" class="btn btn-outline" download>Télécharger mon CV</a>
+        <!-- Menu à réactiver quand les autres CV seront ajoutés dans le dossier cv/ :
         <details class="cv-menu">
           <summary class="btn btn-outline">Télécharger mon CV</summary>
           <div class="cv-menu-list">
@@ -68,6 +69,7 @@
             <a href="/cv/CV_Meryem_Belassel_ML_Engineer.pdf" download>Machine Learning Engineer</a>
           </div>
         </details>
+        -->
         <a href="#contact" class="btn btn-outline">Me contacter</a>
       </div>
     </div>
@@ -80,11 +82,9 @@
         <div class="about-text">
           <p>Je suis venue à la data parce qu'elle réunit deux choses que j'aime : comprendre ce que racontent les
             chiffres, et construire les outils qui permettent à d'autres de le voir.</p>
-          <p>Spécialisée en Bases de Données et Intelligence Artificielle, mon profil se distingue par une forte double
-            compétence : l'ingénierie de la donnée et la modélisation algorithmique.</p>
-          <p>Mon parcours me permet d'intervenir sur toute la chaîne de valeur. J'aime autant construire des
-            architectures distribuées et temps réel (ETL, streaming) que développer des modèles prédictifs ou des
-            assistants en IA Générative (NLP).</p>
+          <p>Pendant mon Master, j'ai travaillé des deux côtés de la data. Côté ingénierie, avec des pipelines Spark et
+            Kafka et des entrepôts de données. Côté modélisation, avec des modèles prédictifs et un assistant SQL basé
+            sur un LLM.</p>
         </div>
         <div class="skills-grid">
           <span class="skill-tag">Python & Java</span>
@@ -109,8 +109,8 @@
             <span class="timeline-kind">Expérience</span>
             <h3>Stage de fin d'études · Wafa Assurance</h3>
             <p class="timeline-place">Digital &amp; Data Factory · Casablanca, Maroc</p>
-            <p>Développement de l'espace Agent d'une plateforme de suivi des dossiers de victimes d'accidents, au sein
-              d'une équipe Scrum (Spring Boot, React, PostgreSQL).</p>
+            <p>J'ai développé l'espace Agent d'une plateforme de suivi des dossiers de victimes d'accidents, en équipe
+              Scrum (Spring Boot, React, PostgreSQL).</p>
           </div>
         </li>
         <li class="timeline-item">
@@ -139,8 +139,7 @@
       <div class="personality-intro">
         <span class="eyebrow">Savoir-être</span>
         <h2 class="section-title">Ma façon de travailler</h2>
-        <p>Les outils évoluent vite, la manière d'aborder un problème reste. Voici ce que j'apporte à une équipe,
-          au-delà de la technique.</p>
+        <p>Au-delà de la technique, voici comment je travaille.</p>
       </div>
       <ol class="traits-list">
         <li class="trait">
@@ -148,8 +147,9 @@
           <div>
             <span class="trait-keyword">Curiosité</span>
             <h3 class="trait-title">Comprendre avant de construire</h3>
-            <p>Face à un nouvel outil ou à un jeu de données inconnu, je commence par en saisir la logique. C'est ce
-              qui me permet de concevoir des solutions solides plutôt que rapides.</p>
+            <p>Devant un nouvel outil ou des données inconnues, je prends le temps de comprendre avant de coder. Sur
+              le projet Yelp, une chute du trafic ressemblait à une crise du secteur : en creusant, c'était un
+              changement d'usage de l'application.</p>
           </div>
         </li>
         <li class="trait">
@@ -157,8 +157,8 @@
           <div>
             <span class="trait-keyword">Esprit d'équipe</span>
             <h3 class="trait-title">Avancer ensemble</h3>
-            <p>Un bon projet data se construit à plusieurs : j'écoute les besoins métier, je partage mes avancées et
-              je sollicite volontiers un regard extérieur.</p>
+            <p>J'ai travaillé en équipe Scrum pendant mon stage, et à six sur le projet de streaming. J'écoute les
+              besoins métier et je montre mon travail tôt, pour pouvoir corriger le tir rapidement.</p>
           </div>
         </li>
         <li class="trait">
@@ -166,8 +166,8 @@
           <div>
             <span class="trait-keyword">Passion</span>
             <h3 class="trait-title">Aller au-delà du cadre</h3>
-            <p>Mes projets personnels sont mon terrain d'exploration : j'y teste de nouvelles approches et je continue
-              de progresser, bien au-delà de ce qui m'est demandé.</p>
+            <p>En dehors des cours, je continue avec des projets personnels, comme l'agent Text-to-SQL ou l'analyse
+              de rétention en assurance. C'est là que j'essaie les outils que je ne connais pas encore.</p>
           </div>
         </li>
       </ol>
@@ -183,9 +183,8 @@
       <article class="project-card glass-panel">
         <div class="project-content">
           <h3 class="project-title">Plateforme de Suivi CRC (PFE)</h3>
-          <p class="project-desc">Développement de l'espace Agent d'une plateforme de suivi des dossiers de victimes
-            d'accidents : tableau de bord par étape, fiche dossier avec diagnostic des blocages et actions de relance,
-            mis à jour en temps réel.</p>
+          <p class="project-desc">L'espace Agent d'une plateforme de suivi des dossiers de victimes d'accidents : où en
+            est chaque dossier, ce qui le bloque et quelle relance faire, en temps réel.</p>
           <div class="project-tech">
             <span>Spring Boot</span>
             <span>React</span>
@@ -203,10 +202,8 @@
         <div class="project-content">
           <span class="project-status">En cours</span>
           <h3 class="project-title">Rétention en assurance santé</h3>
-          <p class="project-desc">Projet en cours sur un portefeuille réel et anonymisé d'un assureur santé espagnol
-            (228 711 lignes, 2017-2019, publié dans <i>Scientific Data</i>) : normalisation du fichier en base
-            PostgreSQL, indicateurs actuariels en SQL (S/P, rétention), prédiction des résiliations de l'année
-            suivante et priorisation des assurés selon la marge à protéger.</p>
+          <p class="project-desc">Portefeuille réel d'un assureur santé (228&nbsp;711 lignes, <i>Scientific Data</i>) : indicateurs
+            actuariels en SQL, prédiction des résiliations et priorisation des assurés selon la marge à protéger.</p>
           <div class="project-tech">
             <span>PostgreSQL</span>
             <span>SQL</span>
@@ -229,9 +226,8 @@
       <article class="project-card glass-panel">
         <div class="project-content">
           <h3 class="project-title">AI Text-to-SQL Agent</h3>
-          <p class="project-desc">Assistant qui répond en français à des questions métier sur une base e-commerce (4 tables,
-            500 clients, 1 500 commandes) : il écrit la requête SQL (jointures, agrégations), l'exécute et se corrige
-            seul si le moteur SQL renvoie une erreur.</p>
+          <p class="project-desc">On pose une question en français, l'agent écrit la requête SQL sur une base e-commerce,
+            l'exécute et se corrige seul en cas d'erreur.</p>
           <div class="project-tech">
             <span>LangChain</span>
             <span>Gemini 2.5 Flash</span>
@@ -249,16 +245,14 @@
       <article class="project-card glass-panel">
         <div class="project-content">
           <h3 class="project-title">Pipeline ETL Yelp</h3>
-          <p class="project-desc">Projet en binôme : un entrepôt de données pour aider un investisseur à choisir où et quel
-            restaurant ouvrir. Pipeline Spark/Scala qui intègre plusieurs Go de JSON et de PostgreSQL dans un data mart
-            Oracle en étoile, puis analyses SQL avancées (ROLLUP, LAG) restituées dans Metabase.</p>
-          <p class="project-role"><strong>Résultat :</strong> une recommandation chiffrée pour l'investisseur, à savoir
-            s'implanter à Phoenix ou à Charlotte, en gamme de prix standard, avec parking et vente à emporter mais sans
-            livraison.</p>
+          <p class="project-desc">En binôme : data warehouse Oracle alimenté par un ETL Spark/Scala (plusieurs Go) pour
+            guider l'ouverture d'un restaurant.</p>
+          <p class="project-role"><strong>Résultat :</strong> viser Phoenix ou Charlotte, prix standard, parking et vente
+            à emporter, sans livraison.</p>
           <ul class="project-metrics">
-            <li><strong>35 min</strong><span>pour l'ETL complet</span></li>
-            <li><strong>50</strong><span>lectures JDBC en parallèle</span></li>
-            <li><strong>−98 %</strong><span>de coût sur les requêtes clés (vues matérialisées, index bitmap)</span></li>
+            <li><strong>35 min</strong><span>ETL complet</span></li>
+            <li><strong>50</strong><span>lectures JDBC parallèles</span></li>
+            <li><strong>−98 %</strong><span>de coût sur les requêtes clés</span></li>
           </ul>
           <div class="project-tech">
             <span>Apache Spark</span>
@@ -276,15 +270,14 @@
       <article class="project-card glass-panel">
         <div class="project-content">
           <h3 class="project-title">Stream Processing Temps Réel</h3>
-          <p class="project-desc">Projet en équipe de 6 : plateforme de surveillance de la qualité de l'air en temps réel à
-            partir d'environ 2 500 stations AirNow, avec alertes, cartes et prévisions. Kafka Streams, TimescaleDB,
-            HDFS et Spark ML, orchestrés par Docker Compose.</p>
-          <p class="project-role"><strong>Mon rôle :</strong> backend Spring Boot (entités, API REST), front-end
-            (routage, cartographie), traitements Kafka et tests.</p>
+          <p class="project-desc">En équipe de 6 : surveillance de la qualité de l'air en temps réel (~2&nbsp;500 stations
+            AirNow), avec alertes, cartes et prévisions.</p>
+          <p class="project-role"><strong>Mon rôle :</strong> backend Spring Boot, front-end (cartographie), traitements
+            Kafka et tests.</p>
           <ul class="project-metrics">
-            <li><strong>1 000 msg/s</strong><span>traités de façon stable, ~12× le pire cas réel</span></li>
-            <li><strong>74 000 msg/s</strong><span>en débit brut Kafka (3 partitions)</span></li>
-            <li><strong>1,46 µg/m³</strong><span>d'erreur moyenne sur la prévision PM2.5 à 1 h</span></li>
+            <li><strong>1&nbsp;000 msg/s</strong><span>stables, ~12× le besoin réel</span></li>
+            <li><strong>74&nbsp;000 msg/s</strong><span>débit brut Kafka</span></li>
+            <li><strong>1,46 µg/m³</strong><span>d'erreur, prévision PM2.5 à 1 h</span></li>
           </ul>
           <div class="project-tech">
             <span>Apache Kafka</span>
@@ -303,8 +296,7 @@
       <article class="project-card glass-panel">
         <div class="project-content">
           <h3 class="project-title">Jeu "Six qui prend"</h3>
-          <p class="project-desc">Réalisation fonctionnelle complète en C et scripts Shell/AWK du célèbre jeu de cartes,
-            mettant en œuvre des règles complexes de gestion de jeu de société.</p>
+          <p class="project-desc">Le jeu de cartes complet, avec toutes ses règles, codé en C et en scripts Shell/AWK.</p>
           <div class="project-tech">
             <span>C</span>
             <span>Shell Scripts</span>
