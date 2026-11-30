@@ -27,8 +27,9 @@ export class ButterflyAnimation {
     this.animate();
     
     this.isFollowingMouse = false;
-    // Indice « Cliquez-moi » : apparaît après un court délai, disparaît après le premier clic
+    // Indice discret : halo qui pulse doucement, et bulle « Cliquez-moi » seulement au survol
     this.hintOpacity = 0;
+    this.isHovering = false;
     this.hintDelay = 2.5; // secondes
     this.startTime = performance.now();
     
@@ -49,8 +50,10 @@ export class ButterflyAnimation {
         const bX = this.x + Math.sin(this.time * 0.5) * 20;
         const bY = this.y + Math.cos(this.time * 0.4) * 20;
         const dist = Math.hypot(e.clientX - bX, e.clientY - bY);
-        document.body.style.cursor = dist < 80 ? 'pointer' : '';
+        this.isHovering = dist < 80;
+        document.body.style.cursor = this.isHovering ? 'pointer' : '';
       } else {
+        this.isHovering = false;
         document.body.style.cursor = '';
       }
     });
@@ -234,13 +237,32 @@ export class ButterflyAnimation {
   
   drawHint(bx, by) {
     const elapsed = (performance.now() - this.startTime) / 1000;
-    const visible = !this.isFollowingMouse && !this.isAtBottom && elapsed > this.hintDelay;
-    this.hintOpacity += ((visible ? 1 : 0) - this.hintOpacity) * 0.08;
+    const idle = !this.isFollowingMouse && !this.isAtBottom && elapsed > this.hintDelay;
+    const ctx = this.ctx;
+
+    // 1. Halo : une onde lumineuse s'élargit autour du papillon toutes les ~3 secondes
+    if (idle) {
+      const period = 3; // secondes
+      const t = (elapsed % period) / period; // 0 → 1
+      if (t < 0.6) {
+        const p = t / 0.6;
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(bx, by, this.currentScale * (1.2 + p * 1.6), 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(160, 68, 255, ${0.35 * (1 - p)})`;
+        ctx.lineWidth = 2;
+        ctx.shadowBlur = 12;
+        ctx.shadowColor = 'rgba(160, 68, 255, 0.5)';
+        ctx.stroke();
+        ctx.restore();
+      }
+    }
+
+    // 2. Bulle « Cliquez-moi ! » uniquement quand la souris survole le papillon
+    this.hintOpacity += ((idle && this.isHovering ? 1 : 0) - this.hintOpacity) * 0.15;
     if (this.hintOpacity < 0.01) return;
 
-    const ctx = this.ctx;
     const text = 'Cliquez-moi !';
-    const bob = Math.sin(this.time * 0.6) * 3; // léger mouvement vertical
     ctx.save();
     ctx.globalAlpha = this.hintOpacity;
     ctx.font = '600 13px Inter, system-ui, sans-serif';
@@ -248,9 +270,8 @@ export class ButterflyAnimation {
     const w = ctx.measureText(text).width + padX * 2;
     const h = 28;
     const x = bx - w / 2;
-    const y = by - this.currentScale * 2.4 - h + bob;
+    const y = by - this.currentScale * 2.4 - h;
 
-    // Bulle
     ctx.shadowBlur = 16;
     ctx.shadowColor = 'rgba(160, 68, 255, 0.45)';
     ctx.fillStyle = 'rgba(255, 255, 255, 0.92)';
@@ -268,7 +289,6 @@ export class ButterflyAnimation {
     ctx.shadowBlur = 0;
     ctx.stroke();
 
-    // Petite pointe vers le papillon
     ctx.beginPath();
     ctx.moveTo(bx - 6, y + h - 0.5);
     ctx.lineTo(bx, y + h + 7);
@@ -276,7 +296,6 @@ export class ButterflyAnimation {
     ctx.fillStyle = 'rgba(255, 255, 255, 0.92)';
     ctx.fill();
 
-    // Texte
     ctx.fillStyle = '#7b2cbf';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
