@@ -1,6 +1,10 @@
 import { ButterflyAnimation } from './butterfly.js'
 
 document.addEventListener('DOMContentLoaded', () => {
+  // Année du footer toujours à jour
+  const yearEl = document.getElementById('year');
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
+
   // Initialize Butterfly Canvas Animation
   const bgCanvas = document.getElementById('bg-canvas');
   if (bgCanvas) {

@@ -27,6 +27,10 @@ export class ButterflyAnimation {
     this.animate();
     
     this.isFollowingMouse = false;
+    // Indice « Cliquez-moi » : apparaît après un court délai, disparaît après le premier clic
+    this.hintOpacity = 0;
+    this.hintDelay = 2.5; // secondes
+    this.startTime = performance.now();
     
     window.addEventListener('resize', () => this.resize());
     window.addEventListener('scroll', () => {
@@ -228,6 +232,58 @@ export class ButterflyAnimation {
     }
   }
   
+  drawHint(bx, by) {
+    const elapsed = (performance.now() - this.startTime) / 1000;
+    const visible = !this.isFollowingMouse && !this.isAtBottom && elapsed > this.hintDelay;
+    this.hintOpacity += ((visible ? 1 : 0) - this.hintOpacity) * 0.08;
+    if (this.hintOpacity < 0.01) return;
+
+    const ctx = this.ctx;
+    const text = 'Cliquez-moi !';
+    const bob = Math.sin(this.time * 0.6) * 3; // léger mouvement vertical
+    ctx.save();
+    ctx.globalAlpha = this.hintOpacity;
+    ctx.font = '600 13px Inter, system-ui, sans-serif';
+    const padX = 12;
+    const w = ctx.measureText(text).width + padX * 2;
+    const h = 28;
+    const x = bx - w / 2;
+    const y = by - this.currentScale * 2.4 - h + bob;
+
+    // Bulle
+    ctx.shadowBlur = 16;
+    ctx.shadowColor = 'rgba(160, 68, 255, 0.45)';
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.92)';
+    ctx.strokeStyle = 'rgba(160, 68, 255, 0.6)';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    const r = h / 2;
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+    ctx.fill();
+    ctx.shadowBlur = 0;
+    ctx.stroke();
+
+    // Petite pointe vers le papillon
+    ctx.beginPath();
+    ctx.moveTo(bx - 6, y + h - 0.5);
+    ctx.lineTo(bx, y + h + 7);
+    ctx.lineTo(bx + 6, y + h - 0.5);
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.92)';
+    ctx.fill();
+
+    // Texte
+    ctx.fillStyle = '#7b2cbf';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(text, bx, y + h / 2 + 0.5);
+    ctx.restore();
+  }
+
   animate() {
     this.time += 0.1;
     
@@ -301,6 +357,7 @@ export class ButterflyAnimation {
 
     this.updateParticles();
     this.drawButterfly(this.x + floatX, this.y + floatY, angle, flapSpeed);
+    this.drawHint(this.x + floatX, this.y + floatY);
     
     requestAnimationFrame(() => this.animate());
   }
